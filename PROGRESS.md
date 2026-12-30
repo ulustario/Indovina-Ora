@@ -16,3 +16,5 @@ Nessun asset esterno, motore o musica. In seguito alla conferma dell'utente è s
 Riproduzione: fare riferimento ai comandi e prerequisiti nel README. Il test `--smoke` non sostituisce un collaudo visivo o una misura prestazionale su hardware.
 
 Prima pipeline [52783909805](https://github.com/ulustario/Indovina-Ora/actions/runs/52783909805): configurazione riuscita, compilazione bloccata dagli header COM richiesti da GDI+ (IStream/PROPID). Correzione: include espliciti e rimozione dell'opzione WIN32_LEAN_AND_MEAN; nuovo run in verifica.
+
+Secondo run [52784079055](https://github.com/ulustario/Indovina-Ora/actions/runs/52784079055): eliminati gli errori GDI+ degli header; correzione ulteriore della risoluzione sovraccarichi MSVC FillEllipse (argomenti float espliciti).

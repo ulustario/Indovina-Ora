@@ -73,7 +73,7 @@ void draw(App& a,HDC dc) {
     // Lancetta delle ore avanza di mezzo grado ogni minuto.
     g.DrawLine(&hour,PointF(l.cx,l.cy),endpoint(l,ora::hour_angle(t),l.r*0.50f));
     g.DrawLine(&minute,PointF(l.cx,l.cy),endpoint(l,ora::minute_angle(t),l.r*0.74f));
-    g.FillEllipse(&center,l.cx-5,l.cy-5,10,10);
+    g.FillEllipse(&center,l.cx-5.0f,l.cy-5.0f,10.0f,10.0f);
     text(g,L"Corta: ore",l.cx-145,l.cy+l.r+9,145,28,15,orange,FontStyleBold);
     text(g,L"Lunga: minuti",l.cx,l.cy+l.r+9,145,28,15,Color(111,217,221),FontStyleBold);
     text(g,a.feedback,0,static_cast<float>(l.y-52),l.sx,37,18,a.feedback_color,FontStyleBold);
