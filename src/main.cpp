@@ -1,5 +1,7 @@
 #include "game.hpp"
 #include <windows.h>
+#include <objidl.h>
+#include <propidl.h>
 #include <gdiplus.h>
 #include <shellapi.h>
 #include <algorithm>

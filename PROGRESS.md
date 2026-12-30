@@ -14,3 +14,5 @@
 Nessun asset esterno, motore o musica. In seguito alla conferma dell'utente è stata scelta la versione Windows normale, nativa GDI+, invece di Unreal Engine. Le azioni eseguono soltanto i runner Windows standard; il pacchetto pubblicabile contiene l'EXE e il suo SHA-256.
 
 Riproduzione: fare riferimento ai comandi e prerequisiti nel README. Il test `--smoke` non sostituisce un collaudo visivo o una misura prestazionale su hardware.
+
+Prima pipeline [52783909805](https://github.com/ulustario/Indovina-Ora/actions/runs/52783909805): configurazione riuscita, compilazione bloccata dagli header COM richiesti da GDI+ (IStream/PROPID). Correzione: include espliciti e rimozione dell'opzione WIN32_LEAN_AND_MEAN; nuovo run in verifica.
