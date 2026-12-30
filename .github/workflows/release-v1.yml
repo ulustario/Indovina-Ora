@@ -1,0 +1,37 @@
+name: Publish v1.0 (verified binary)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-v1.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      SOURCE_RUN: '52784284115'
+      SOURCE_COMMIT: 'cf1884794bd02cb4131cf9bde12e925028f8bb43'
+    steps:
+      - name: Confirm exact successful Windows build
+        run: |
+          set -eu
+          test "$(gh run view "$SOURCE_RUN" --json conclusion --jq .conclusion)" = success
+          test "$(gh run view "$SOURCE_RUN" --json headSha --jq .headSha)" = "$SOURCE_COMMIT"
+          gh run download "$SOURCE_RUN" -n Indovina-Ora-Windows-x64 -D dist
+          actual=$(sha256sum dist/Indovina-Ora.exe | cut -d' ' -f1)
+          expected=$(awk '{print tolower($1)}' dist/SHA256.txt)
+          test "$actual" = "$expected"
+          printf '%s  Indovina-Ora.exe\n' "$actual" > dist/SHA256.txt
+          (cd dist && zip -q Indovina-Ora-Windows-x64.zip Indovina-Ora.exe SHA256.txt)
+      - name: Publish stable release from verified artifact
+        run: |
+          set -eu
+          gh release create v1.0 --target "$SOURCE_COMMIT" \
+            --title "Indovina l'ora 1.0" \
+            --notes "Windows 10/11 x64, eseguibile portabile non firmato. Test CTest logica e interfaccia reale: 2/2 PASS. Build verificata: https://github.com/ulustario/Indovina-Ora/actions/runs/52784284115. Nessuna installazione richiesta." \
+            dist/Indovina-Ora.exe dist/Indovina-Ora-Windows-x64.zip dist/SHA256.txt

@@ -2,7 +2,7 @@ name: Build Windows
 on:
   push:
     branches: [main]
-    paths-ignore: ['**.md']
+    paths: ['src/**', 'tests/**', 'CMakeLists.txt']
   workflow_dispatch:
 permissions:
   contents: read

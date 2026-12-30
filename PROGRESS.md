@@ -8,7 +8,9 @@
 - [x] Verifica, punteggio, messaggio e spiegazione, nuova domanda.
 - [x] Test automatici della logica e smoke test Win32 attraverso l'EXE avviabile.
 - [x] Test logica C++17 su Linux (GCC): PASS; 10.000 domande testate, tutti i 720 orari osservati, controlli invalidi e punteggio.
-- [ ] Verifica del risultato della prima pipeline Windows.
+- [x] Pipeline Windows [52784284115](https://github.com/ulustario/Indovina-Ora/actions/runs/52784284115): PASS (2/2 CTest). Logica 0,01 s; interfaccia reale 0,15 s incluse azioni sui controlli Win32 e pixel del quadrante renderizzato.
+- [x] Eseguibile Windows x64 Release 161.792 byte; [artefatto ZIP verificato](https://github.com/ulustario/Indovina-Ora/actions/runs/52784284115/artifacts/18254437139) 78.637 byte.
+- [ ] Pubblicazione Release v1.0: pipeline separata, stesso binario e checksum, nessuna ricompilazione.
 - [ ] Collaudo visivo interattivo su Windows reale.
 
 Nessun asset esterno, motore o musica. In seguito alla conferma dell'utente è stata scelta la versione Windows normale, nativa GDI+, invece di Unreal Engine. Le azioni eseguono soltanto i runner Windows standard; il pacchetto pubblicabile contiene l'EXE e il suo SHA-256.
