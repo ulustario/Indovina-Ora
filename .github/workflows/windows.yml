@@ -1,0 +1,33 @@
+name: Build Windows
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -A x64
+      - name: Compile
+        run: cmake --build build --config Release --parallel
+      - name: Tests logic and real Win32 entry point
+        run: ctest --test-dir build -C Release --output-on-failure
+      - name: Pack portable exe
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory dist | Out-Null
+          Copy-Item build/Release/Indovina-Ora.exe dist/
+          (Get-FileHash dist/Indovina-Ora.exe -Algorithm SHA256).Hash + '  Indovina-Ora.exe' | Set-Content dist/SHA256.txt
+          Get-Item dist/Indovina-Ora.exe | Select-Object Name,Length
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Indovina-Ora-Windows-x64
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
