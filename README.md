@@ -5,7 +5,7 @@ Un orologio analogico mostra un orario casuale. Scrivi l'ora da **1 a 12** e i m
 
 ## Scaricare e giocare
 
-La versione portabile stabile verrà conservata nelle [Release](https://github.com/ulustario/Indovina-Ora/releases). In alternativa, nella sezione [Actions](https://github.com/ulustario/Indovina-Ora/actions/workflows/windows.yml) apri un'esecuzione conclusa con successo, scarica l'artefatto `Indovina-Ora-Windows-x64`, estrai lo ZIP e avvia `Indovina-Ora.exe`. Non occorrono installazione, account o connessione internet durante il gioco. Un eseguibile non firmato può mostrare un avviso di SmartScreen: il sorgente è disponibile, non disattivare la protezione del sistema.
+**Scarica [Indovina-Ora.exe](https://github.com/ulustario/Indovina-Ora/releases/download/v1.0/Indovina-Ora.exe) oppure [ZIP portabile con checksum](https://github.com/ulustario/Indovina-Ora/releases/download/v1.0/Indovina-Ora-Windows-x64.zip)** dalla [Release v1.0](https://github.com/ulustario/Indovina-Ora/releases/tag/v1.0). In alternativa, nella sezione [Actions](https://github.com/ulustario/Indovina-Ora/actions/workflows/windows.yml) apri un'esecuzione conclusa con successo, scarica l'artefatto `Indovina-Ora-Windows-x64`, estrai lo ZIP e avvia `Indovina-Ora.exe`. Non occorrono installazione, account o connessione internet durante il gioco. Un eseguibile non firmato può mostrare un avviso di SmartScreen: il sorgente è disponibile, non disattivare la protezione del sistema.
 
 ## Compilare e collaudare
 
